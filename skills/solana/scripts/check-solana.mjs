@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Courtofredeem/telegram-bot-miniapps (edition c0ade5d14882)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "solana";
 const SKILL_TITLE = "Solana";

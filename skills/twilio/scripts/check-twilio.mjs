@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Courtofredeem/telegram-bot-miniapps (edition a717ec338192)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "twilio";
 const SKILL_TITLE = "Twilio";

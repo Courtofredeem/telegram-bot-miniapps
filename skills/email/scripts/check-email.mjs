@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Courtofredeem/telegram-bot-miniapps (edition 907e67462c7b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "email";
 const SKILL_TITLE = "Email";

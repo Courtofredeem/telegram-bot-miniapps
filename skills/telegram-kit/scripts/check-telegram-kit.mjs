@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Courtofredeem/telegram-bot-miniapps (edition cf46f5106497)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "telegram-kit";
 const SKILL_TITLE = "Telegram Kit";
