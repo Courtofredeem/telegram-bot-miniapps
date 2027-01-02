@@ -9,7 +9,7 @@ metadata:
 
 # Telegram
 
-Production Telegram Bot API architecture enforcing X-Telegram-Bot-Api-secrets-tokens constant-time validation, monotonic update_id deduplication, safe HTML message chunking, and timely callback_query acknowledgements.
+Production Telegram Bot API architecture enforcing X-Telegram-Bot-Api-Secret-Token constant-time validation, monotonic update_id deduplication, safe HTML message chunking, and timely callback_query acknowledgements.
 
 ## Quick Start
 
@@ -29,7 +29,7 @@ node .agents/skills/telegram/scripts/check-telegram.mjs --json
 
 Apply this skill when working on tasks involving:
 
-- Hardening Telegram Bot webhook endpoints with `X-Telegram-Bot-Api-secrets-tokens` constant-time verification
+- Hardening Telegram Bot webhook endpoints with `X-Telegram-Bot-Api-Secret-Token` constant-time verification
 - Deduplicating redelivered Telegram webhook payloads by `update_id` using bounded idempotency caches
 - Formatting bot replies safely with `parse_mode="HTML"`, `html.escape`, and 4096-character message chunking
 - Handling inline keyboard `callback_query` events with prompt `answerCallbackQuery` acknowledgements
@@ -38,8 +38,8 @@ Apply this skill when working on tasks involving:
 
 ## Architecture & Implementation Rules
 
-### 1. Fail-Closed Webhook secrets Auth & Idempotent Update Processing
-- Register Telegram webhooks with an explicit high-entropy `secret_token` and verify the inbound `X-Telegram-Bot-Api-secrets-tokens` header on every request via `hmac.compare_digest` before parsing update bodies.
+### 1. Fail-Closed Webhook Secret Auth & Idempotent Update Processing
+- Register Telegram webhooks with an explicit high-entropy `secret_token` and verify the inbound `X-Telegram-Bot-Api-Secret-Token` header on every request via `hmac.compare_digest` before parsing update bodies.
 - Deduplicate webhook redeliveries by `update_id` using a bounded LRU/database table so network timeouts or non-200 responses never trigger duplicate payments, commands, or outbound floods.
 - Acknowledge webhook HTTP requests within seconds (`200 OK`) and dispatch slow external API or LLM tasks asynchronously so Telegram does not back off or replay the pending update queue.
 - Always invoke `answerCallbackQuery` on inline-button `callback_query` updates within the 10-second client window so user Telegram clients clear the loading spinner promptly.
@@ -68,9 +68,9 @@ MAX_SEEN_UPDATES = 4096
 
 
 def verify_telegram_secret(headers: Mapping[str, str]) -> bool:
-    """Validate X-Telegram-Bot-Api-secrets-tokens in constant time."""
-    expected = env_mapping.get("TELEGRAM_WEBHOOK_SECRET", "")
-    provided = headers.get("X-Telegram-Bot-Api-secrets-tokens") or headers.get("x-telegram-bot-api-secrets-tokens") or ""
+    """Validate X-Telegram-Bot-Api-Secret-Token in constant time."""
+    expected = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
+    provided = headers.get("X-Telegram-Bot-Api-Secret-Token") or headers.get("x-telegram-bot-api-secret-token") or ""
     return bool(expected) and hmac.compare_digest(expected, provided)
 
 
@@ -142,7 +142,7 @@ node .agents/skills/telegram/scripts/check-telegram.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/telegram/scripts/check-telegram.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect webhook secrets-tokens verification, `update_id` deduplication persistence, and outbound Bot API rate limits before adding handlers.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/telegram/scripts/check-telegram.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect webhook secret-token verification, `update_id` deduplication persistence, and outbound Bot API rate limits before adding handlers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/telegram/scripts/check-telegram.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.

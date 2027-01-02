@@ -9,7 +9,7 @@ metadata:
 
 # Telegram Kit
 
-Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-secrets-tokens` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup.
+Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup.
 
 ## Quick Start
 
@@ -29,16 +29,16 @@ node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
 
 Apply this skill when working on tasks involving:
 
-- Hardening Telegram Bot webhook HTTP handlers with `X-Telegram-Bot-Api-secrets-tokens` constant-time checks
+- Hardening Telegram Bot webhook HTTP handlers with `X-Telegram-Bot-Api-Secret-Token` constant-time checks
 - Authenticating Telegram Mini App (`WebApp`) `initData` payloads server-side via `WebAppData` HMAC-SHA256 derivation
 - Preventing duplicate bot command side effects using idempotent `update_id` deduplication and per-chat rate limits
 - Respecting Telegram Bot API rate ceilings and fast webhook 200 acknowledgement to avoid retry storms
 
 ## Architecture & Implementation Rules
 
-### 1. Constant-Time Webhook secrets & Mini App `WebAppData` Verification
-- Configure `setWebhook` with a high-entropy `secret_token` and verify the incoming `X-Telegram-Bot-Api-secrets-tokens` header using `crypto.timingSafeEqual` before parsing update JSON.
-- Authenticate Telegram Mini App `initData` strictly on the backend: sort all non-`hash` URLSearchParams pairs alphabetically (`key=value` joined by `\n`), derive `secrets = HMAC_SHA256('WebAppData', botToken)`, and verify `HMAC_SHA256(secrets, dataCheckString)` via `timingSafeEqual`.
+### 1. Constant-Time Webhook Secret & Mini App `WebAppData` Verification
+- Configure `setWebhook` with a high-entropy `secret_token` and verify the incoming `X-Telegram-Bot-Api-Secret-Token` header using `crypto.timingSafeEqual` before parsing update JSON.
+- Authenticate Telegram Mini App `initData` strictly on the backend: sort all non-`hash` URLSearchParams pairs alphabetically (`key=value` joined by `\n`), derive `secret = HMAC_SHA256('WebAppData', botToken)`, and verify `HMAC_SHA256(secret, dataCheckString)` via `timingSafeEqual`.
 - Enforce a tight `auth_date` freshness window (`<= 300s`) on verified Mini App `initData` payloads so captured session strings cannot be replayed indefinitely.
 
 ### 2. Idempotent `update_id` Deduplication & Per-Chat Throttling
@@ -71,7 +71,7 @@ function safeEqual(a: string, b: string): boolean {
 export function verifyWebhookSecretHeader(
   headers: Readonly<Record<string, string | undefined>>, expectedSecretToken: string,
 ): boolean {
-  const received = headers["x-telegram-bot-api-secrets-tokens"] ?? headers["X-Telegram-Bot-Api-secrets-tokens"];
+  const received = headers["x-telegram-bot-api-secret-token"] ?? headers["X-Telegram-Bot-Api-Secret-Token"];
   return Boolean(received && safeEqual(received, expectedSecretToken));
 }
 
@@ -128,7 +128,7 @@ node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect webhook secrets-tokens middleware, Mini App `WebAppData` HMAC verification, `update_id` deduplication, and outbound rate limiters before adding bot commands.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect webhook secret-token middleware, Mini App `WebAppData` HMAC verification, `update_id` deduplication, and outbound rate limiters before adding bot commands.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.

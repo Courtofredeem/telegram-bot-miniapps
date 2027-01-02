@@ -39,7 +39,7 @@ Apply this skill when working on tasks involving:
 ## Architecture & Implementation Rules
 
 ### 1. Fail-Closed Signature Validation, E.164 Hygiene & TwiML Escaping
-- Verify `X-Twilio-Signature` on every inbound SMS, Voice, and StatusCallback endpoint using Twilio's exact sorted-POST-parameter HMAC-SHA1 Base64 formula compared via `hmac.compare_digest` with `env_mapping["TWILIO_AUTH_TOKEN"]`.
+- Verify `X-Twilio-Signature` on every inbound SMS, Voice, and StatusCallback endpoint using Twilio's exact sorted-POST-parameter HMAC-SHA1 Base64 formula compared via `hmac.compare_digest` with `os.environ["TWILIO_AUTH_TOKEN"]`.
 - Reconstruct the exact external HTTPS URL (scheme, host, path, and query string as configured in Twilio Console) behind reverse proxies rather than hashing internal HTTP loopback URLs.
 - Normalize and reject any destination phone number failing strict E.164 validation (`^\+[1-9]\d{7,14}$`) before invoking Twilio REST APIs or persisting consent records.
 - Construct TwiML XML documents through an explicit XML serializer or `xml.sax.saxutils.escape` so user-supplied SMS text can never break out of `<Message>` or inject rogue `<Dial>` / `<Redirect>` verbs.
@@ -84,7 +84,7 @@ def verify_twilio_webhook(
     signature_header: str | None,
 ) -> bool:
     """Constant-time validation of the X-Twilio-Signature HTTP header."""
-    auth_token = env_mapping.get("TWILIO_AUTH_TOKEN", "")
+    auth_token = os.environ.get("TWILIO_AUTH_TOKEN", "")
     if not auth_token or not signature_header:
         return False
     expected = compute_twilio_signature(public_url, form_params, auth_token)
