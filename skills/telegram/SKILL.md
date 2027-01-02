@@ -125,27 +125,27 @@ class TelegramUpdateDispatcher:
 
 ## Telegram Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Telegram modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Telegram architectural gates (`secretTokenConstantTimeVerification`, `htmlEscapeAnd4096CharChunker`, `boundedOrderedDictUpdateIdDedupAndCallbackAck`, `noUnescapedHtmlParseModeInTelegramHygiene`) before modifying files:
+When implementing, refactoring, or auditing Telegram modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Telegram architectural gates (`secretTokenConstantTimeVerification`, `htmlEscapeAnd4096CharChunker`, `boundedOrderedDictUpdateIdDedupAndCallbackAck`, `noUnescapedHtmlParseModeInTelegramHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/telegram/scripts/check-telegram.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/telegram` or `.claude/skills/telegram`, run the corresponding `scripts/check-telegram.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/telegram`, `.claude/skills/telegram`, `.windsurf/skills/telegram`, or `skills/telegram`, replace `.agents/skills/telegram` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`telegramBotPyprojectReady`, `targetFilesFound`, `secretTokenConstantTimeVerification`, `htmlEscapeAnd4096CharChunker`, `boundedOrderedDictUpdateIdDedupAndCallbackAck`, `noUnescapedHtmlParseModeInTelegramHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`telegramBotPyprojectReady`, `targetFilesFound`, `secretTokenConstantTimeVerification`, `htmlEscapeAnd4096CharChunker`, `boundedOrderedDictUpdateIdDedupAndCallbackAck`, `noUnescapedHtmlParseModeInTelegramHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `telegramBotPyprojectReady`, `targetFilesFound`, `secretTokenConstantTimeVerification`, `htmlEscapeAnd4096CharChunker`, `boundedOrderedDictUpdateIdDedupAndCallbackAck`, or `noUnescapedHtmlParseModeInTelegramHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Telegram manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect webhook secrets-tokens verification, `update_id` deduplication persistence, and outbound Bot API rate limits before adding handlers. Run `node .agents/skills/telegram/scripts/check-telegram.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/telegram/scripts/check-telegram.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect webhook secrets-tokens verification, `update_id` deduplication persistence, and outbound Bot API rate limits before adding handlers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/telegram/scripts/check-telegram.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/telegram/scripts/check-telegram.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
