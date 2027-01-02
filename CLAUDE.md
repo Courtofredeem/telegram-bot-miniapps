@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 10 domain-specific Agent Skills (`telegram`, `telegram-kit`, `twilio`, `email`, `webhooks`, `nodejs`, `markdown`, `docs`, `stripe`, `solana`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 14 domain-specific Agent Skills (`telegram`, `telegram-kit`, `twilio`, `email`, `webhooks`, `nodejs`, `markdown`, `docs`, `stripe`, `solana`, `anchor`, `solidity`, `defi`, `web3`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 

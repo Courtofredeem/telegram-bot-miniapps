@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Agents](https://img.shields.io/badge/Agents-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-6E56CF)](https://skills.sh/Courtofredeem/telegram-bot-miniapps)
 
-Production-ready AI coding agent skills for **Telegram Bot Miniapps** (`telegram`, `telegram-kit`, `twilio`, `email`, `webhooks`, `nodejs`, `markdown`, `docs`, `stripe`, `solana`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
+Production-ready AI coding agent skills for **Telegram Bot Miniapps** (`telegram`, `telegram-kit`, `twilio`, `email`, `webhooks`, `nodejs`, `markdown`, `docs`, `stripe`, `solana`, `anchor`, `solidity`, `defi`, `web3`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
 ## Quick Install & Baseline Verification
 
@@ -22,7 +22,7 @@ npx -y skills add Courtofredeem/telegram-bot-miniapps -y && node .agents/skills/
 npx -y skills add Courtofredeem/telegram-bot-miniapps --skill telegram --skill telegram-kit -y && node .agents/skills/telegram/scripts/check-telegram.mjs --json
 ```
 
-## Included Skills (10)
+## Included Skills (14)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
@@ -36,6 +36,10 @@ npx -y skills add Courtofredeem/telegram-bot-miniapps --skill telegram --skill t
 | 8 | **[`docs`](./skills/docs/SKILL.md)** | Docs And Knowledge Workspaces | [`check-docs.mjs`](./skills/docs/scripts/check-docs.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@docs -y && node .agents/skills/docs/scripts/check-docs.mjs --json` | Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, e... |
 | 9 | **[`stripe`](./skills/stripe/SKILL.md)** | Payments And Billing | [`check-stripe.mjs`](./skills/stripe/scripts/check-stripe.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@stripe -y && node .agents/skills/stripe/scripts/check-stripe.mjs --json` | Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID de... |
 | 10 | **[`solana`](./skills/solana/SKILL.md)** | Web3 And Blockchain | [`check-solana.mjs`](./skills/solana/scripts/check-solana.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@solana -y && node .agents/skills/solana/scripts/check-solana.mjs --json` | Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump de... |
+| 11 | **[`anchor`](./skills/anchor/SKILL.md)** | Web3 And Blockchain | [`check-anchor.mjs`](./skills/anchor/scripts/check-anchor.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@anchor -y && node .agents/skills/anchor/scripts/check-anchor.mjs --json` | Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constr... |
+| 12 | **[`solidity`](./skills/solidity/SKILL.md)** | Web3 And Blockchain | [`check-solidity.mjs`](./skills/solidity/scripts/check-solidity.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@solidity -y && node .agents/skills/solidity/scripts/check-solidity.mjs --json` | Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound si... |
+| 13 | **[`defi`](./skills/defi/SKILL.md)** | Web3 & Blockchain | [`check-defi.mjs`](./skills/defi/scripts/check-defi.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@defi -y && node .agents/skills/defi/scripts/check-defi.mjs --json` | Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard tok... |
+| 14 | **[`web3`](./skills/web3/SKILL.md)** | Web3 And Blockchain | [`check-web3.mjs`](./skills/web3/scripts/check-web3.mjs) | `npx -y skills add Courtofredeem/telegram-bot-miniapps@web3 -y && node .agents/skills/web3/scripts/check-web3.mjs --json` | Production EVM Web3 client and indexing architecture using viem fallback RPC transports, strict bigint wei arithmet... |
 
 ## Workspace Diagnostics
 
