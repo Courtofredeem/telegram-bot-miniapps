@@ -1,29 +1,27 @@
 ---
 name: telegram-kit
-description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup."
+description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup. Includes bundled read-only workspace baseline inspector (`node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Messaging Bots & Mini Apps"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Telegram Kit
 
 Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add Courtofredeem/telegram-bot-miniapps@telegram-kit -y && node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/telegram-kit/scripts/check-telegram-kit.mjs`, `.cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs`, or `.claude/skills/telegram-kit/scripts/check-telegram-kit.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-telegram-kit.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/telegram-kit`, `~/.claude/skills/telegram-kit`, `.cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs`, or `.claude/skills/telegram-kit/scripts/check-telegram-kit.mjs`, execute `node "<skill-folder-path>/scripts/check-telegram-kit.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

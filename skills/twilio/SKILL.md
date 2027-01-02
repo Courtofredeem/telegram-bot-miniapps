@@ -1,29 +1,27 @@
 ---
 name: twilio
-description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses."
+description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses. Includes bundled read-only workspace baseline inspector (`node .agents/skills/twilio/scripts/check-twilio.mjs --json`)."
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Twilio
 
 Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add Courtofredeem/telegram-bot-miniapps@twilio -y && node .agents/skills/twilio/scripts/check-twilio.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/twilio/scripts/check-twilio.mjs`, `.cursor/skills/twilio/scripts/check-twilio.mjs`, or `.claude/skills/twilio/scripts/check-twilio.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-twilio.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/twilio/scripts/check-twilio.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/twilio/scripts/check-twilio.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/twilio`, `~/.claude/skills/twilio`, `.cursor/skills/twilio/scripts/check-twilio.mjs`, or `.claude/skills/twilio/scripts/check-twilio.mjs`, execute `node "<skill-folder-path>/scripts/check-twilio.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/twilio/scripts/check-twilio.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

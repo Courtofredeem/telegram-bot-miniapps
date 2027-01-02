@@ -1,29 +1,27 @@
 ---
 name: markdown
-description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps."
+description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps. Includes bundled read-only workspace baseline inspector (`node .agents/skills/markdown/scripts/check-markdown.mjs --json`)."
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Markdown
 
 Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add Courtofredeem/telegram-bot-miniapps@markdown -y && node .agents/skills/markdown/scripts/check-markdown.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/markdown/scripts/check-markdown.mjs`, `.cursor/skills/markdown/scripts/check-markdown.mjs`, or `.claude/skills/markdown/scripts/check-markdown.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-markdown.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/markdown/scripts/check-markdown.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/markdown/scripts/check-markdown.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/markdown`, `~/.claude/skills/markdown`, `.cursor/skills/markdown/scripts/check-markdown.mjs`, or `.claude/skills/markdown/scripts/check-markdown.mjs`, execute `node "<skill-folder-path>/scripts/check-markdown.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/markdown/scripts/check-markdown.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

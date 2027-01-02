@@ -1,29 +1,27 @@
 ---
 name: docs
-description: "Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, explanation), machine-validated frontmatter ownership, runnable code verification, and CI link integrity."
+description: "Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, explanation), machine-validated frontmatter ownership, runnable code verification, and CI link integrity. Includes bundled read-only workspace baseline inspector (`node .agents/skills/docs/scripts/check-docs.mjs --json`)."
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Docs
 
 Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, explanation), machine-validated frontmatter ownership, runnable code verification, and CI link integrity.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add Courtofredeem/telegram-bot-miniapps@docs -y && node .agents/skills/docs/scripts/check-docs.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/docs/scripts/check-docs.mjs`, `.cursor/skills/docs/scripts/check-docs.mjs`, or `.claude/skills/docs/scripts/check-docs.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-docs.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/docs/scripts/check-docs.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/docs/scripts/check-docs.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/docs`, `~/.claude/skills/docs`, `.cursor/skills/docs/scripts/check-docs.mjs`, or `.claude/skills/docs/scripts/check-docs.mjs`, execute `node "<skill-folder-path>/scripts/check-docs.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/docs/scripts/check-docs.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
@@ -72,7 +70,7 @@ This guide walks through configuring signature verification, replay-window check
 | Requirement | Minimum Version / Scope | Verification Command |
 | :--- | :--- | :--- |
 | Node.js Runtime | `>= 20.11 LTS` | `node --version` |
-| Webhook Signing Secret | `WEBHOOK_SIGNING_SECRET` env var set | `test -n "$WEBHOOK_SIGNING_SECRET"` |
+| Docs Server Base URL | `DOCS_BASE_URL` env var set | `test -n "$DOCS_BASE_URL"` |
 | PostgreSQL Ledger Table | `processed_webhook_events(event_id PRIMARY KEY)` | `psql "$DATABASE_URL" -c "\d processed_webhook_events"` |
 
 ## Procedure
@@ -83,16 +81,14 @@ This guide walks through configuring signature verification, replay-window check
 
 ## Verification
 
-Send a signed synthetic event fixture to your staging endpoint and confirm the duplicate replay returns HTTP `200` without duplicating ledger entries:
+Fetch the published OpenAPI schema read-only from your documentation server and verify the webhook event contract documents the HTTP `200` idempotent acknowledgement response:
 
 ~~~bash
-curl --fail-with-body -X POST "${WEBHOOK_BASE_URL}/v2/webhooks/test-dispatch" \
-  -H "Authorization: Bearer ${WEBHOOK_ADMIN_TOKEN}" \
-  -H "Content-Type: application/json" \
-  -d '{"event_type":"invoice.settled","idempotency_key":"evt_verify_001"}'
+curl --fail-with-body -X GET "${DOCS_BASE_URL}/v2/docs/openapi.json" \
+  -H "Accept: application/json" | jq '.paths["/webhooks/events"].post.responses["200"]'
 ~~~
 
-Expected response status is `202 Accepted` with `"duplicate_suppressed": true` on the second delivery attempt.
+Expected response status is `200 OK` returning the documented `200` response schema without mutating remote service state.
 
 ## Failure Modes & Recovery
 

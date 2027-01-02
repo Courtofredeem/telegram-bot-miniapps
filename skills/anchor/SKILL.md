@@ -1,29 +1,27 @@
 ---
 name: anchor
-description: "Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs."
+description: "Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs. Includes bundled read-only workspace baseline inspector (`node .agents/skills/anchor/scripts/check-anchor.mjs --json`)."
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Anchor
 
 Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add Courtofredeem/telegram-bot-miniapps@anchor -y && node .agents/skills/anchor/scripts/check-anchor.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/anchor/scripts/check-anchor.mjs`, `.cursor/skills/anchor/scripts/check-anchor.mjs`, or `.claude/skills/anchor/scripts/check-anchor.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-anchor.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/anchor/scripts/check-anchor.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/anchor/scripts/check-anchor.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/anchor`, `~/.claude/skills/anchor`, `.cursor/skills/anchor/scripts/check-anchor.mjs`, or `.claude/skills/anchor/scripts/check-anchor.mjs`, execute `node "<skill-folder-path>/scripts/check-anchor.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/anchor/scripts/check-anchor.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
